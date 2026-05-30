@@ -463,6 +463,63 @@
     font-weight: 400;
   }
 
+  /* COLLECTIONS */
+  .collection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+
+  .collection-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 0.5px solid var(--border);
+    padding: 1.5rem;
+    background: var(--warm-white);
+    transition: all 0.3s ease;
+  }
+
+  .collection-item:hover {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transform: translateY(-3px);
+  }
+
+  .collection-item img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 1rem;
+    border: 0.5px solid var(--border-mid);
+  }
+
+  .collection-name {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--deep);
+    margin-bottom: 0.8rem;
+  }
+
+  .btn-ghost-small {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 400;
+    border: 0.5px solid var(--stone);
+    padding: 0.4rem 1rem;
+    transition: all 0.3s;
+  }
+
+  .btn-ghost-small:hover {
+    background: var(--stone);
+    color: var(--warm-white);
+    border-color: var(--stone);
+  }
+
   /* SCIENCE */
   .science-layout {
     display: grid;
@@ -749,6 +806,58 @@
     font-weight: 300;
   }
 
+  /* FAQ */
+  .faq-list {
+    margin-top: 4rem;
+    border-top: 0.5px solid var(--border-mid);
+  }
+
+  .faq-item {
+    border-bottom: 0.5px solid var(--border-mid);
+    padding: 1.5rem 0;
+  }
+
+  .faq-item summary {
+    display: block;
+    cursor: pointer;
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--deep);
+    line-height: 1.4;
+    position: relative;
+    padding-right: 2rem; /* Space for indicator */
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary::after {
+    content: '+';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    color: var(--champagne);
+    transition: transform 0.3s ease;
+  }
+
+  .faq-item[open] summary::after {
+    content: '-';
+    transform: translateY(-50%) rotate(0deg); /* Keep it horizontal */
+  }
+
+  .faq-answer {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-top: 1rem;
+    padding-left: 0.5rem;
+  }
+
   /* TESTIMONIALS */
   .testimonials {
     background: var(--warm-white);
@@ -835,6 +944,112 @@
     position: relative;
   }
 
+  /* DOWNLOADABLES */
+  .download-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    justify-content: center;
+  }
+
+  .download-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 1.5rem;
+    border: 0.5px solid var(--border-mid);
+    background: var(--warm-white);
+    text-decoration: none;
+    color: var(--deep);
+    font-size: 0.9rem;
+    font-weight: 400;
+    transition: all 0.3s ease;
+  }
+
+  .download-item:hover {
+    background: var(--ivory);
+    transform: translateY(-2px);
+    border-color: var(--champagne);
+  }
+
+  .download-icon {
+    font-size: 1.2rem;
+    color: var(--champagne);
+  }
+
+  .download-title {
+    letter-spacing: 0.05em;
+  }
+
+  /* ENQUIRY FORM */
+  #enquiry-form {
+    padding-bottom: 7rem; /* Adjust padding for better spacing */
+  }
+
+  .enquiry-form-layout {
+    margin-top: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    border: 0.5px solid var(--border-mid);
+    padding: 2.5rem;
+    background: var(--ivory);
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-group.full-width {
+    grid-column: 1 / -1; /* Make message field span full width */
+  }
+
+  .enquiry-form-layout label {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+  }
+
+  .enquiry-form-layout input[type="text"],
+  .enquiry-form-layout input[type="email"],
+  .enquiry-form-layout input[type="tel"],
+  .enquiry-form-layout textarea {
+    padding: 0.8rem 1rem;
+    border: 0.5px solid var(--border-mid);
+    background: var(--warm-white);
+    color: var(--deep);
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 300;
+    transition: border-color 0.3s ease;
+  }
+
+  .enquiry-form-layout input:focus,
+  .enquiry-form-layout textarea:focus {
+    outline: none;
+    border-color: var(--champagne);
+  }
+
+  .enquiry-form-layout textarea {
+    resize: vertical;
+  }
+
+  .enquiry-form-layout button[type="submit"] {
+    grid-column: 1 / -1; /* Make button span full width */
+    width: fit-content;
+    margin-top: 1rem;
+    justify-self: center;
+    /* Inherits btn-primary styles */
+  }
+
   /* FOOTER */
   footer {
     border-top: 0.5px solid var(--border-mid);
@@ -900,6 +1115,14 @@
     transform: translateY(0);
   }
 
+  /* MEDIA QUERIES */
+  @media (max-width: 768px) {
+    .enquiry-form-layout {
+      grid-template-columns: 1fr;
+      padding: 1.5rem;
+    }
+  }
+
   /* LATTICE DECORATION */
   .lattice-accent {
     position: absolute;
@@ -952,15 +1175,49 @@
     line-height: 1;
     margin-bottom: 0.35rem;
   }
+.stat-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 400;
+}
 
-  .stat-label {
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-weight: 400;
-  }
+/* WhatsApp Floating Button */
+.whatsapp-float-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background-color: #25d366; /* WhatsApp brand color */
+  color: white;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 30px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.whatsapp-float-btn:hover {
+  transform: scale(1.1);
+  background-color: #1DA851;
+}
+
+.whatsapp-float-btn svg {
+  width: 30px;
+  height: 30px;
+  fill: white;
+}
 </style>
+/* MEDIA QUERIES */
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+
 </head>
 <body>
 
@@ -970,10 +1227,12 @@
   <ul class="nav-links">
     <li><a href="#story">Story</a></li>
     <li><a href="#creations">Creations</a></li>
+    <li><a href="#collections">Collections</a></li>
     <li><a href="#science">Science</a></li>
     <li><a href="#journey">Journey</a></li>
+    <li><a href="#faq">FAQ</a></li>
   </ul>
-  <a href="#consult" class="nav-cta">Book Consultation</a>
+  <a href="#" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/matheletes111/shinlabs-test'});return false;" class="nav-cta">Book Consultation</a>
 </nav>
 
 <!-- HERO -->
@@ -987,7 +1246,7 @@
       Shinlabz transforms the unique biological essence of a human life into a certified, luxury-grade diamond. A vessel for meaning. A permanence for connection. An heirloom for every generation that follows.
     </p>
     <div class="hero-actions">
-      <a href="#consult" class="btn-primary">Book a Private Consultation</a>
+      <a onclick="Calendly.initPopupWidget({url: 'https://calendly.com/matheletes111/shinlabs-test'});return false;" class="btn-primary">Book a Private Consultation</a>
       <a href="#science" class="btn-ghost">Explore the Process</a>
     </div>
   </div>
@@ -1218,6 +1477,50 @@
         <p class="use-title">Remembrance Diamonds</p>
         <p class="use-body">For those who wish to honour a life that has passed — a stone of light rather than an object of grief. An elegant, life-affirming continuation of someone irreplaceable.</p>
         <p class="use-tag">Remembrance &amp; Continuity</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section id="collections">
+  <div class="container">
+    <p class="section-label reveal">Our Creations</p>
+    <h2 class="section-title reveal">
+      Signature<br>
+      <em>Collections.</em>
+    </h2>
+    <div class="thin-rule reveal"></div>
+    <div class="collection-grid reveal">
+      <div class="collection-item">
+        <img src="assets/Photos/DNA Diamonds 2/1.png" alt="DNA Diamond 1">
+        <p class="collection-name">Eternal Spark</p>
+        <a href="assets/Photos/DNA Diamonds 2/1.png" download class="btn-ghost-small" target="_blank">Download Image</a>
+      </div>
+      <div class="collection-item">
+        <img src="assets/Photos/DNA Diamonds 2/2.png" alt="DNA Diamond 2">
+        <p class="collection-name">Legacy Brilliance</p>
+        <a href="assets/Photos/DNA Diamonds 2/2.png" download class="btn-ghost-small" target="_blank">Download Image</a>
+      </div>
+      <div class="collection-item">
+        <img src="assets/Photos/DNA Diamonds 2/3.png" alt="DNA Diamond 3">
+        <p class="collection-name">Celestial Dew</p>
+        <a href="assets/Photos/DNA Diamonds 2/3.png" download class="btn-ghost-small" target="_blank">Download Image</a>
+      </div>
+      <div class="collection-item">
+        <img src="assets/Photos/DNA Diamonds 2/4.png" alt="DNA Diamond 4">
+        <p class="collection-name">Starlight Heart</p>
+        <a href="assets/Photos/DNA Diamonds 2/4.png" download class="btn-ghost-small" target="_blank">Download Image</a>
+      </div>
+      <div class="collection-item">
+        <img src="assets/Photos/DNA Diamonds 2/5.png" alt="DNA Diamond 5">
+        <p class="collection-name">Aurora Glow</p>
+        <a href="assets/Photos/DNA Diamonds 2/5.png" download class="btn-ghost-small" target="_blank">Download Image</a>
+      </div>
+      <div class="collection-item">
+        <img src="assets/Photos/DNA Diamonds 2/6.png" alt="DNA Diamond 6">
+        <p class="collection-name">Infinite Bond</p>
+        <a href="assets/Photos/DNA Diamonds 2/6.png" download class="btn-ghost-small" target="_blank">Download Image</a>
       </div>
     </div>
   </div>
@@ -1501,6 +1804,40 @@
   </div>
 </section>
 
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <p class="section-label reveal">Questions</p>
+    <h2 class="section-title reveal">
+      Frequently Asked<br>
+      <em>Questions.</em>
+    </h2>
+    <div class="thin-rule reveal"></div>
+    <div class="faq-list reveal">
+      <details class="faq-item">
+        <summary class="faq-question">What is a Shinlabz DNA Diamond?</summary>
+        <p class="faq-answer">Shinlabz DNA Diamonds are ethically sourced, lab-grown diamonds infused with the unique biological essence (DNA) of an individual, creating a deeply personal and eternal keepsake. (Content from shinlabz-client-faq-couples.docx / shinlabz-kinship-faq.docx)</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">How is the biological sample collected and handled?</summary>
+        <p class="faq-answer">We require a small biological sample (e.g., hair, cremated remains, or other organic material) of approximately 5 grams. All samples are handled with the utmost discretion and care, following strict protocols to ensure privacy and security. (Content from shinlabz-client-faq-couples.docx / shinlabz-kinship-faq.docx)</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">Are Shinlabz DNA Diamonds real diamonds?</summary>
+        <p class="faq-answer">Yes, absolutely. Shinlabz DNA Diamonds are chemically, physically, and optically identical to natural diamonds. They are independently certified by leading gemological institutes like GIA and IGI. (Content from shinlabz-client-faq-couples.docx / shinlabz-kinship-faq.docx)</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">What shapes and sizes are available?</summary>
+        <p class="faq-answer">We offer a range of cuts and carat weights, which can be discussed during your private consultation. Each diamond is bespoke, tailored to your preferences. (Content from shinlabz-client-faq-couples.docx / shinlabz-kinship-faq.docx)</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">How long does the creation process take?</summary>
+        <p class="faq-answer">Our proprietary FUSION process is highly efficient, typically completing the diamond formation in hours, not months, after the biological sample purification. The overall timeline depends on customization and certification processes. (Content from shinlabz-client-faq-couples.docx / shinlabz-kinship-faq.docx)</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <!-- TESTIMONIALS -->
 <section class="testimonials">
   <div class="container">
@@ -1539,12 +1876,74 @@
       A private consultation is where every Shinlabz diamond begins. No commitment required — simply a conversation about what deserves to last.
     </p>
     <div class="cta-actions">
-      <a href="https://www.shinlabz.com/booking-calendar/consultation-service" class="btn-primary">Book a Confidential Consultation</a>
-      <a href="https://www.shinlabz.com/booking-calendar/immortalize-diamond" class="btn-ghost">Create Your Diamond</a>
+      <a href="#" onclick="Calendly.initPopupWidget({url: 'YOUR_CALENDLY_EVENT_LINK'});return false;" class="btn-primary">Book a Confidential Consultation</a>
+      <a href="https://www.shinlabz.com/booking-calendar/immortalize-diamond" class="btn-ghost" target="_blank">Create Your Diamond</a>
     </div>
     <p style="margin-top:3rem; font-size:0.72rem; color:var(--stone); letter-spacing:0.1em;">
       2 Tukang Innovation Grove, 07-03, Singapore 618305 · +65 9787 5262
     </p>
+  </div>
+</section>
+
+<!-- DOWNLOADABLES -->
+<section id="downloadables">
+  <div class="container">
+    <p class="section-label reveal">Resources</p>
+    <h2 class="section-title reveal">
+      Essential<br>
+      <em>Downloads.</em>
+    </h2>
+    <div class="thin-rule reveal"></div>
+    <div class="download-list reveal">
+      <a href="assets/Presentation/Dark Blue and Gold Lines Luxury Hotel Presentation.pdf" download target="_blank" class="download-item">
+        <span class="download-icon">📄</span>
+        <span class="download-title">Hotel Presentation (PDF)</span>
+      </a>
+      <a href="assets/Credentails/PAGE_ZHO-003_1_1_CRLO651 2.pdf" download target="_blank" class="download-item">
+        <span class="download-icon">📄</span>
+        <span class="download-title">Certification Document 1 (PDF)</span>
+      </a>
+      <a href="assets/Credentails/W&J Features Lab Grown Diamonds (SG)_AL_converted_JC 2.pdf" download target="_blank" class="download-item">
+        <span class="download-icon">📄</span>
+        <span class="download-title">W&J Features Document (PDF)</span>
+      </a>
+      <a href="assets/Photos/Eternal Diamond Presentation.pdf" download class="download-item" target="_blank">
+        <span class="download-icon">📄</span>
+        <span class="download-title">Eternal Diamond Presentation (PDF)</span>
+      </a>
+      <!-- Add more downloadable items here if needed -->
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY FORM -->
+<section id="enquiry-form">
+  <div class="container">
+    <p class="section-label reveal">Contact Us</p>
+    <h2 class="section-title reveal">
+      Get In<br>
+      <em>Touch.</em>
+    </h2>
+    <div class="thin-rule reveal"></div>
+    <form id="contactForm" class="enquiry-form-layout reveal" action="https://formspree.io/f/xpqnnglv" method="POST">
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" name="fullName" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone">
+      </div>
+      <div class="form-group full-width"> <!-- Add full-width class for message -->
+        <label for="message">Subject/Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+      </div>
+      <button type="submit" class="btn-primary">Send Message</button>
+    </form>
   </div>
 </section>
 
@@ -1557,10 +1956,12 @@
     <li><a href="#">Science</a></li>
     <li><a href="#">Journal</a></li>
     <li><a href="#">Contact</a></li>
+    <li><a href="https://wa.me/YOURPHONENUMBER" target="_blank">WhatsApp</a></li>
   </ul>
   <p class="footer-copy">© 2025 Shinlabz. All rights reserved.</p>
 </footer>
 
+<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
 <script>
 const reveals = document.querySelectorAll('.reveal');
 const observer = new IntersectionObserver(entries => {
@@ -1573,5 +1974,14 @@ const observer = new IntersectionObserver(entries => {
 }, { threshold: 0.1 });
 reveals.forEach(el => observer.observe(el));
 </script>
+
+
+<a href="https://wa.me/YOURPHONENUMBER" target="_blank" class="whatsapp-float-btn" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+    <path d="M12.04 2.04A10 10 0 0 0 2.08 12.04a10 10 0 0 0 9.96 9.96h.04c2.08 0 4.07-.64 5.75-1.85l3.24 1.1-.98-3.15c1.19-1.74 1.83-3.76 1.83-5.83A10 10 0 0 0 12.04 2.04zm4.84 14.84c-.16.12-.34.2-.56.24a10.04 10.04 0 0 1-.58.01 6.84 6.84 0 0 1-4.7-1.88 7 7 0 0 1-1.9-4.55c0-.18 0-.36.03-.53a.9.9 0 0 1 .2-.3l.36-.28c.15-.12.3-.15.48-.12.2.04.36.14.48.33l.97 1.15c.1.13.16.2.27.34.1.15.17.33.1.48a1.2 1.2 0 0 1-.3.35l-.25.26c-.1.1-.2.2-.28.32-.08.1-.15.2-.09.32.3.62.7 1.2 1.2 1.76.6.6 1.26 1.07 1.93 1.33.12.04.25.02.35-.04.12-.08.2-.17.28-.27l.3-.33c.18-.2.38-.28.6-.28.2 0 .4.07.56.2l1.18.9c.1.1.2.2.3.3.1.1.2.2.28.36.08.1.12.2.14.32-.01.12-.04.24-.07.35z"/>
+  </svg>
+</a>
+<!-- <script type="text/javascript">window.onload = function() { Calendly.initBadgeWidget({ url: 'https://calendly.com/matheletes111/shinlabs-test', text: 'Schedule time with me', color: '#0069ff', textColor: '#ffffff', branding: true }); }</script> -->
+<!-- Calendly badge widget end -->
 </body>
 </html>
