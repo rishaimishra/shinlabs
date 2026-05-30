@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shinlabz · Identity Crystallized</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #F7F4EE;
+    --warm-white: #FDFCF8;
+    --stone: #C8BFB0;
+    --platinum: #9FA4A8;
+    --champagne: #D4B896;
+    --deep: #1C1917;
+    --ink: #2E2924;
+    --muted: #7A7268;
+    --border: rgba(100,90,80,0.12);
+    --border-mid: rgba(100,90,80,0.2);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Outfit', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--warm-white);
+    color: var(--ink);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 4rem;
+    background: rgba(253,252,248,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+    transition: padding 0.4s;
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.35rem;
+    letter-spacing: 0.15em;
+    color: var(--deep);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    color: var(--champagne);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--deep); }
+
+  .nav-cta {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--deep);
+    text-decoration: none;
+    font-weight: 400;
+    border: 0.5px solid var(--deep);
+    padding: 0.6rem 1.5rem;
+    transition: all 0.3s;
+  }
+
+  .nav-cta:hover {
+    background: var(--deep);
+    color: var(--ivory);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 4rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    font-weight: 400;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--deep);
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 420px;
+    line-height: 1.8;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 3rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .btn-primary {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--warm-white);
+    background: var(--deep);
+    text-decoration: none;
+    font-weight: 400;
+    padding: 1rem 2.25rem;
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: var(--ink);
+    letter-spacing: 0.16em;
+  }
+
+  .btn-ghost {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--deep);
+    text-decoration: none;
+    font-weight: 400;
+    padding: 1rem 2.25rem;
+    border: 0.5px solid var(--deep);
+    transition: all 0.3s;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(28,25,23,0.04);
+    letter-spacing: 0.16em;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-visual {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 60% 40%, rgba(212,184,150,0.18) 0%, transparent 70%),
+      linear-gradient(160deg, #F0EDE5 0%, #E8E2D6 50%, #DDD5C5 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Molecular lattice SVG background */
+  .lattice-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+  }
+
+  .diamond-gem {
+    width: 280px;
+    height: 280px;
+    position: relative;
+    opacity: 0;
+    animation: fadeIn 1.5s 1.2s forwards;
+  }
+
+  .gem-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 0.5px solid rgba(180,160,130,0.4);
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  .gem-ring:nth-child(1) { inset: 0; animation-delay: 0s; }
+  .gem-ring:nth-child(2) { inset: 20px; animation-delay: 0.5s; }
+  .gem-ring:nth-child(3) { inset: 40px; animation-delay: 1s; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.02); }
+  }
+
+  /* SECTION COMMON */
+  section {
+    padding: 7rem 0;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--deep);
+  }
+
+  .section-title em {
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  /* MANIFESTO */
+  .manifesto {
+    background: var(--deep);
+    padding: 8rem 0;
+  }
+
+  .manifesto-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 4rem;
+    text-align: center;
+  }
+
+  .manifesto-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    font-weight: 400;
+    margin-bottom: 2rem;
+  }
+
+  .manifesto-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.25;
+    color: var(--ivory);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.01em;
+  }
+
+  .manifesto-body {
+    font-size: 1.05rem;
+    color: rgba(247,244,238,0.6);
+    line-height: 2;
+    font-weight: 300;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .manifesto-divider {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, transparent, var(--champagne), transparent);
+    margin: 3rem auto;
+  }
+
+  /* DIFFERENTIATORS */
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 0.5px solid var(--border-mid);
+    margin-top: 4rem;
+  }
+
+  .diff-item {
+    padding: 2.5rem;
+    border-right: 0.5px solid var(--border-mid);
+    border-bottom: 0.5px solid var(--border-mid);
+    transition: background 0.3s;
+  }
+
+  .diff-item:hover {
+    background: rgba(200,191,176,0.06);
+  }
+
+  .diff-num {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--champagne);
+    line-height: 1;
+    margin-bottom: 1.25rem;
+  }
+
+  .diff-name {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--deep);
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+  }
+
+  .diff-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* USE CASES */
+  .use-cases {
+    background: var(--ivory);
+  }
+
+  .use-cases-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 4rem;
+  }
+
+  .use-cases-intro {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.8;
+    font-weight: 300;
+    padding-top: 1rem;
+  }
+
+  .use-card-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    border: 0.5px solid var(--border-mid);
+    overflow: hidden;
+  }
+
+  .use-card {
+    padding: 2rem 1.5rem;
+    border-right: 0.5px solid var(--border-mid);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: background 0.35s;
+    cursor: default;
+    position: relative;
+  }
+
+  .use-card:last-child { border-right: none; }
+
+  .use-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--champagne);
+    transform: scaleX(0);
+    transition: transform 0.35s;
+    transform-origin: left;
+  }
+
+  .use-card:hover {
+    background: var(--warm-white);
+  }
+
+  .use-card:hover::after { transform: scaleX(1); }
+
+  .use-icon {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 0.5rem;
+    opacity: 0.4;
+  }
+
+  .use-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--deep);
+    line-height: 1.3;
+  }
+
+  .use-body {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .use-tag {
+    margin-top: auto;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    font-weight: 400;
+  }
+
+  /* SCIENCE */
+  .science-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .science-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 3rem;
+    border: 0.5px solid var(--border-mid);
+  }
+
+  .sci-step {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    padding: 1.75rem 1.5rem;
+    border-bottom: 0.5px solid var(--border-mid);
+    gap: 1.25rem;
+    align-items: start;
+    transition: background 0.3s;
+  }
+
+  .sci-step:last-child { border-bottom: none; }
+  .sci-step:hover { background: rgba(212,184,150,0.05); }
+
+  .sci-num {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--stone);
+    line-height: 1;
+    padding-top: 0.2rem;
+  }
+
+  .sci-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--deep);
+    font-weight: 400;
+    margin-bottom: 0.4rem;
+  }
+
+  .sci-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .science-right {
+    padding-top: 2rem;
+  }
+
+  .cert-block {
+    margin-top: 3rem;
+    padding: 2rem;
+    border: 0.5px solid var(--border-mid);
+    background: var(--ivory);
+  }
+
+  .cert-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    font-weight: 400;
+    margin-bottom: 1rem;
+  }
+
+  .cert-badges {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .cert-badge {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--deep);
+    border: 0.5px solid var(--border-mid);
+    padding: 0.4rem 1rem;
+    font-weight: 400;
+  }
+
+  /* MARKET MATRIX */
+  .matrix-section {
+    background: var(--deep);
+    padding: 8rem 0;
+  }
+
+  .matrix-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .matrix-header .section-label { color: var(--champagne); }
+
+  .matrix-header .section-title {
+    color: var(--ivory);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .matrix-wrapper {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    padding: 2rem;
+  }
+
+  .matrix-canvas {
+    width: 100%;
+    aspect-ratio: 1;
+    position: relative;
+    border: 0.5px solid rgba(247,244,238,0.1);
+  }
+
+  .axis-line-h {
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 0.5px;
+    background: rgba(247,244,238,0.15);
+    transform: translateY(-50%);
+  }
+
+  .axis-line-v {
+    position: absolute;
+    left: 50%; top: 0; bottom: 0;
+    width: 0.5px;
+    background: rgba(247,244,238,0.15);
+    transform: translateX(-50%);
+  }
+
+  .axis-label {
+    position: absolute;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(247,244,238,0.3);
+    font-weight: 400;
+  }
+
+  .ax-top { top: 0.5rem; left: 50%; transform: translateX(-50%); }
+  .ax-bottom { bottom: 0.5rem; left: 50%; transform: translateX(-50%); }
+  .ax-left { left: 0.5rem; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: center; }
+  .ax-right { right: 0.5rem; top: 50%; transform: translateY(-50%) rotate(90deg); transform-origin: center; }
+
+  .matrix-dot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    cursor: default;
+  }
+
+  .dot-circle {
+    border-radius: 50%;
+    display: block;
+    transition: transform 0.3s;
+  }
+
+  .matrix-dot:hover .dot-circle { transform: scale(1.15); }
+
+  .dot-label {
+    font-size: 0.68rem;
+    color: rgba(247,244,238,0.55);
+    white-space: nowrap;
+    text-align: center;
+    margin-top: 0.4rem;
+    letter-spacing: 0.05em;
+    font-weight: 300;
+  }
+
+  .dot-shinlabz .dot-circle {
+    background: var(--champagne);
+    width: 18px; height: 18px;
+  }
+
+  .dot-shinlabz .dot-label {
+    color: var(--champagne);
+    font-weight: 400;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+  }
+
+  .dot-small .dot-circle {
+    background: rgba(247,244,238,0.2);
+    width: 10px; height: 10px;
+  }
+
+  /* JOURNEY */
+  .journey-section { background: var(--ivory); }
+
+  .journey-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    border: 0.5px solid var(--border-mid);
+  }
+
+  .j-step {
+    padding: 2rem 1.25rem;
+    border-right: 0.5px solid var(--border-mid);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .j-step:last-child { border-right: none; }
+  .j-step:hover { background: var(--warm-white); }
+
+  .j-step-num {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    color: var(--stone);
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  .j-step-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--deep);
+    font-weight: 400;
+    margin-top: 0.5rem;
+    line-height: 1.5;
+  }
+
+  .j-step-body {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* TRUST */
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 0.5px solid var(--border-mid);
+    margin-top: 4rem;
+  }
+
+  .trust-item {
+    padding: 2.5rem 2rem;
+    border-right: 0.5px solid var(--border-mid);
+    text-align: center;
+  }
+
+  .trust-item:last-child { border-right: none; }
+
+  .trust-icon-wrap {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 1.25rem;
+    border: 0.5px solid var(--border-mid);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .trust-title {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--deep);
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+
+  .trust-body {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    background: var(--warm-white);
+    padding: 7rem 0;
+  }
+
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border-mid);
+    margin-top: 4rem;
+    border: 0.5px solid var(--border-mid);
+  }
+
+  .test-item {
+    background: var(--warm-white);
+    padding: 2.5rem;
+  }
+
+  .test-quote {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--deep);
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .test-author {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    font-weight: 400;
+  }
+
+  /* CLOSING CTA */
+  .cta-section {
+    padding: 10rem 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50% 60% at 50% 50%, rgba(212,184,150,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-title {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    color: var(--deep);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .cta-title em {
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .cta-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 460px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+    font-weight: 300;
+    position: relative;
+  }
+
+  .cta-actions {
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid var(--border-mid);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    color: var(--deep);
+    text-transform: uppercase;
+  }
+
+  .footer-logo span { color: var(--champagne); }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--deep); }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    color: var(--stone);
+    font-weight: 300;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* LATTICE DECORATION */
+  .lattice-accent {
+    position: absolute;
+    right: 0; top: 0;
+    width: 50%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0.06;
+  }
+
+  /* DIVIDER */
+  .thin-rule {
+    width: 40px;
+    height: 0.5px;
+    background: var(--champagne);
+    margin: 2rem 0;
+  }
+
+  /* Scroll-driven diamond pattern behind hero text */
+  .hero-lattice {
+    position: absolute;
+    right: 0; top: 0;
+    width: 48%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* stat strip */
+  .stat-strip {
+    border-top: 0.5px solid var(--border-mid);
+    border-bottom: 0.5px solid var(--border-mid);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 0;
+  }
+
+  .stat-item {
+    padding: 2rem 3rem;
+    border-right: 0.5px solid var(--border-mid);
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--deep);
+    line-height: 1;
+    margin-bottom: 0.35rem;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 400;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Shin<span>labz</span></a>
+  <ul class="nav-links">
+    <li><a href="#story">Story</a></li>
+    <li><a href="#creations">Creations</a></li>
+    <li><a href="#science">Science</a></li>
+    <li><a href="#journey">Journey</a></li>
+  </ul>
+  <a href="#consult" class="nav-cta">Book Consultation</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">DNA-Infused Diamonds · Singapore</p>
+    <h1 class="hero-title">
+      Where <em>identity</em><br>becomes<br>eternal
+    </h1>
+    <p class="hero-sub">
+      Shinlabz transforms the unique biological essence of a human life into a certified, luxury-grade diamond. A vessel for meaning. A permanence for connection. An heirloom for every generation that follows.
+    </p>
+    <div class="hero-actions">
+      <a href="#consult" class="btn-primary">Book a Private Consultation</a>
+      <a href="#science" class="btn-ghost">Explore the Process</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual">
+      <!-- Molecular lattice SVG -->
+      <svg class="lattice-bg" viewBox="0 0 600 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#8A7055" stroke-width="0.5">
+          <!-- Hexagonal lattice pattern -->
+          <line x1="100" y1="0" x2="100" y2="800"/>
+          <line x1="200" y1="0" x2="200" y2="800"/>
+          <line x1="300" y1="0" x2="300" y2="800"/>
+          <line x1="400" y1="0" x2="400" y2="800"/>
+          <line x1="500" y1="0" x2="500" y2="800"/>
+          <line x1="0" y1="100" x2="600" y2="100"/>
+          <line x1="0" y1="200" x2="600" y2="200"/>
+          <line x1="0" y1="300" x2="600" y2="300"/>
+          <line x1="0" y1="400" x2="600" y2="400"/>
+          <line x1="0" y1="500" x2="600" y2="500"/>
+          <line x1="0" y1="600" x2="600" y2="600"/>
+          <line x1="0" y1="700" x2="600" y2="700"/>
+          <!-- Diagonal lattice -->
+          <line x1="0" y1="0" x2="600" y2="800"/>
+          <line x1="100" y1="0" x2="600" y2="667"/>
+          <line x1="200" y1="0" x2="600" y2="533"/>
+          <line x1="300" y1="0" x2="600" y2="400"/>
+          <line x1="400" y1="0" x2="600" y2="267"/>
+          <line x1="500" y1="0" x2="600" y2="133"/>
+          <line x1="0" y1="133" x2="500" y2="800"/>
+          <line x1="0" y1="267" x2="400" y2="800"/>
+          <line x1="0" y1="400" x2="300" y2="800"/>
+          <line x1="0" y1="533" x2="200" y2="800"/>
+          <line x1="0" y1="667" x2="100" y2="800"/>
+        </g>
+        <!-- Lattice nodes -->
+        <g fill="#8A7055">
+          <circle cx="100" cy="100" r="2.5"/><circle cx="200" cy="100" r="2.5"/>
+          <circle cx="300" cy="100" r="2.5"/><circle cx="400" cy="100" r="2.5"/>
+          <circle cx="100" cy="200" r="2.5"/><circle cx="200" cy="200" r="2.5"/>
+          <circle cx="300" cy="200" r="2.5"/><circle cx="400" cy="200" r="2.5"/>
+          <circle cx="500" cy="200" r="2.5"/>
+          <circle cx="100" cy="300" r="2.5"/><circle cx="200" cy="300" r="2.5"/>
+          <circle cx="300" cy="300" r="3.5" fill-opacity="0.8"/>
+          <circle cx="400" cy="300" r="2.5"/><circle cx="500" cy="300" r="2.5"/>
+          <circle cx="100" cy="400" r="2.5"/><circle cx="200" cy="400" r="2.5"/>
+          <circle cx="300" cy="400" r="2.5"/><circle cx="400" cy="400" r="2.5"/>
+          <circle cx="500" cy="400" r="2.5"/>
+          <circle cx="100" cy="500" r="2.5"/><circle cx="200" cy="500" r="2.5"/>
+          <circle cx="300" cy="500" r="2.5"/><circle cx="400" cy="500" r="2.5"/>
+          <circle cx="100" cy="600" r="2.5"/><circle cx="200" cy="600" r="2.5"/>
+          <circle cx="300" cy="600" r="2.5"/><circle cx="400" cy="600" r="2.5"/>
+        </g>
+      </svg>
+
+      <!-- Diamond gem illustration -->
+      <div class="diamond-gem">
+        <div class="gem-ring"></div>
+        <div class="gem-ring"></div>
+        <div class="gem-ring"></div>
+        <svg viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:50px;opacity:0.85">
+          <polygon points="140,20 240,90 200,240 80,240 40,90" fill="none" stroke="#C8A87A" stroke-width="0.8"/>
+          <polygon points="140,20 200,90 140,240 80,90" fill="none" stroke="#C8A87A" stroke-width="0.5" opacity="0.6"/>
+          <polygon points="40,90 140,55 240,90 200,240 80,240" fill="none" stroke="#D4B896" stroke-width="0.5" opacity="0.4"/>
+          <line x1="140" y1="20" x2="140" y2="240" stroke="#C8A87A" stroke-width="0.4" opacity="0.5"/>
+          <line x1="40" y1="90" x2="240" y2="90" stroke="#C8A87A" stroke-width="0.4" opacity="0.5"/>
+          <!-- inner facets -->
+          <polygon points="140,55 200,90 170,200 110,200 80,90" fill="rgba(212,184,150,0.08)" stroke="#C8A87A" stroke-width="0.4"/>
+          <circle cx="140" cy="130" r="3" fill="#D4B896" opacity="0.7"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAT STRIP -->
+<div class="stat-strip container" style="margin: 0 auto; max-width: 100%; padding: 0 4rem;">
+  <div class="stat-item reveal">
+    <div class="stat-num">99.99%</div>
+    <div class="stat-label">Carbon Purity</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">GIA · IGI</div>
+    <div class="stat-label">Certified Real Diamond</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">5g</div>
+    <div class="stat-label">Keepsake Required</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">∞</div>
+    <div class="stat-label">Generations of Legacy</div>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="story">
+  <div class="manifesto-inner">
+    <p class="manifesto-label">Our Belief</p>
+    <h2 class="manifesto-title">
+      Every person carries a story<br>
+      <em>worth crystallizing.</em>
+    </h2>
+    <div class="manifesto-divider"></div>
+    <p class="manifesto-body">
+      We believe that what makes a human life significant is not just its duration — but its depth. The relationships formed. The moments shared. The essence that cannot be measured, yet can be felt in every room a person has ever entered.
+    </p>
+    <br><br>
+    <p class="manifesto-body">
+      At Shinlabz, we do not simply create diamonds. We crystallize human meaning. Through advanced science and uncompromising craft, we transform the biological trace of a person — their DNA, their carbon, their very molecular identity — into a diamond of extraordinary beauty and absolute authenticity.
+    </p>
+    <br><br>
+    <p class="manifesto-body" style="color: rgba(247,244,238,0.4); font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;">
+      "Not a memorial. Not a keepsake. A permanence."
+    </p>
+  </div>
+</section>
+
+<!-- WHAT MAKES SHINLABZ DIFFERENT -->
+<section>
+  <div class="container">
+    <p class="section-label reveal">Distinction</p>
+    <h2 class="section-title reveal">
+      A category of one.<br>
+      <em>By design.</em>
+    </h2>
+    <div class="thin-rule reveal"></div>
+
+    <div class="diff-grid reveal">
+      <div class="diff-item">
+        <div class="diff-num">I</div>
+        <p class="diff-name">Biological Authenticity</p>
+        <p class="diff-desc">Every Shinlabz diamond is grown from the actual biological material of its subject — DNA, hair, or other personal keepsake — refined to 99.99% carbon purity before crystal formation.</p>
+      </div>
+      <div class="diff-item">
+        <div class="diff-num">II</div>
+        <p class="diff-name">Certified Real Diamond</p>
+        <p class="diff-desc">Each stone is independently certified by GIA and IGI, meeting the same physical, chemical, and optical standards as naturally mined diamonds. This is not a simulation. It is a diamond.</p>
+      </div>
+      <div class="diff-item">
+        <div class="diff-num">III</div>
+        <p class="diff-name">Guided Lab Experience</p>
+        <p class="diff-desc">Families and individuals are invited into our laboratory to witness and participate in the creation process — a ritual that transforms science into ceremony.</p>
+      </div>
+      <div class="diff-item" style="border-right:none">
+        <div class="diff-num">IV</div>
+        <p class="diff-name">White-Glove Customisation</p>
+        <p class="diff-desc">From cut and carat to setting and inscription, every element is tailored through private consultation. No two Shinlabz diamonds are alike, because no two people are alike.</p>
+      </div>
+      <div class="diff-item" style="border-right:none">
+        <div class="diff-num">V</div>
+        <p class="diff-name">Rapid Creation</p>
+        <p class="diff-desc">Our proprietary FUSION process completes in hours, not months — bringing the most advanced diamond science to bear with a level of intimacy and speed that honours the present as much as the future.</p>
+      </div>
+      <div class="diff-item">
+        <div class="diff-num">VI</div>
+        <p class="diff-name">Legacy Architecture</p>
+        <p class="diff-desc">Shinlabz diamonds are designed to be handed across generations. Each piece is accompanied by a provenance document that tells the diamond's full story — ensuring meaning endures as long as the stone itself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="use-cases" id="creations">
+  <div class="container">
+    <div class="use-cases-header">
+      <div>
+        <p class="section-label reveal">Expressions</p>
+        <h2 class="section-title reveal">
+          Every life<br>
+          <em>has a reason</em><br>
+          to crystallize.
+        </h2>
+      </div>
+      <p class="use-cases-intro reveal">
+        A Shinlabz diamond begins not in a laboratory but in a story. Whether that story is a love shared between two people, a family that spans continents, a milestone that changed everything, or a life whose light deserves to continue — there is a creation for it.
+      </p>
+    </div>
+
+    <div class="use-card-grid reveal">
+      <div class="use-card">
+        <svg class="use-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="0.8">
+          <path d="M14 8c0-3.3 2.7-6 6-6s6 2.7 6 6c0 8-6 12-6 12M14 8c0-3.3-2.7-6-6-6S2 4.7 2 8c0 8 6 12 6 12"/>
+          <path d="M8 20c2 2 4 4 6 4s4-2 6-4" opacity="0.5"/>
+        </svg>
+        <p class="use-title">Couple Diamonds</p>
+        <p class="use-body">A diamond grown from both partners' DNA — a union made material, worn as an eternal symbol of a bond that transcends the ordinary.</p>
+        <p class="use-tag">Love &amp; Union</p>
+      </div>
+      <div class="use-card">
+        <svg class="use-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="0.8">
+          <circle cx="14" cy="6" r="4"/><circle cx="6" cy="18" r="3.5"/><circle cx="22" cy="18" r="3.5"/>
+          <line x1="14" y1="10" x2="14" y2="16" opacity="0.5"/>
+          <line x1="14" y1="16" x2="6" y2="20" opacity="0.5"/>
+          <line x1="14" y1="16" x2="22" y2="20" opacity="0.5"/>
+        </svg>
+        <p class="use-title">Family Legacy Diamonds</p>
+        <p class="use-body">A single stone drawn from multiple generations — grandparents to grandchildren — crystallizing the full arc of a family line into one enduring gem.</p>
+        <p class="use-tag">Lineage &amp; Heritage</p>
+      </div>
+      <div class="use-card">
+        <svg class="use-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="0.8">
+          <polygon points="14,2 18,10 26,10 20,16 22,24 14,19 6,24 8,16 2,10 10,10"/>
+        </svg>
+        <p class="use-title">Milestone Diamonds</p>
+        <p class="use-body">To mark a birth, a graduation, an achievement that defined a life's direction. A diamond that exists because a moment of becoming deserves permanence.</p>
+        <p class="use-tag">Achievement &amp; Becoming</p>
+      </div>
+      <div class="use-card">
+        <svg class="use-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="0.8">
+          <circle cx="14" cy="14" r="11"/><circle cx="14" cy="14" r="5"/>
+          <line x1="14" y1="3" x2="14" y2="9" opacity="0.5"/>
+          <line x1="14" y1="19" x2="14" y2="25" opacity="0.5"/>
+          <line x1="3" y1="14" x2="9" y2="14" opacity="0.5"/>
+          <line x1="19" y1="14" x2="25" y2="14" opacity="0.5"/>
+        </svg>
+        <p class="use-title">Identity Diamonds</p>
+        <p class="use-body">A diamond that is simply, purely you — your own biological signature grown into a stone of exceptional beauty. The most personal luxury imaginable.</p>
+        <p class="use-tag">Self &amp; Essence</p>
+      </div>
+      <div class="use-card">
+        <svg class="use-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="0.8">
+          <path d="M14 4v16M4 14h16" opacity="0.4"/>
+          <circle cx="14" cy="14" r="10"/>
+          <path d="M9 9l10 10M19 9L9 19" opacity="0.3"/>
+        </svg>
+        <p class="use-title">Remembrance Diamonds</p>
+        <p class="use-body">For those who wish to honour a life that has passed — a stone of light rather than an object of grief. An elegant, life-affirming continuation of someone irreplaceable.</p>
+        <p class="use-tag">Remembrance &amp; Continuity</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCIENCE + CRAFTSMANSHIP -->
+<section id="science">
+  <div class="container">
+    <div class="science-layout">
+      <div>
+        <p class="section-label reveal">The Process</p>
+        <h2 class="section-title reveal">
+          Science as<br>
+          <em>craft. Craft as</em><br>
+          ceremony.
+        </h2>
+        <div class="thin-rule reveal"></div>
+        <p style="font-size:0.9rem; color:var(--muted); line-height:1.8; font-weight:300; max-width:400px;" class="reveal">
+          Our proprietary FUSION process was developed at the intersection of materials science, gemology, and artisanal luxury. It demands precision at every stage — and beauty in the outcome.
+        </p>
+        <div class="science-steps reveal">
+          <div class="sci-step">
+            <div class="sci-num">01</div>
+            <div>
+              <p class="sci-label">Consultation &amp; Story</p>
+              <p class="sci-desc">A private session to understand the intent behind your diamond — the person, the bond, the meaning it should carry.</p>
+            </div>
+          </div>
+          <div class="sci-step">
+            <div class="sci-num">02</div>
+            <div>
+              <p class="sci-label">Sample Collection</p>
+              <p class="sci-desc">Just 5 grams of keepsake material — DNA, hair, or biological trace — collected with full discretion and handled with complete care.</p>
+            </div>
+          </div>
+          <div class="sci-step">
+            <div class="sci-num">03</div>
+            <div>
+              <p class="sci-label">Molecular Purification</p>
+              <p class="sci-desc">The sample passes through molecular filtration, isolating and refining carbon elements to 99.99% purity — the essential foundation of a real diamond.</p>
+            </div>
+          </div>
+          <div class="sci-step">
+            <div class="sci-num">04</div>
+            <div>
+              <p class="sci-label">Crystal Formation</p>
+              <p class="sci-desc">In a vacuum chamber at 700°C, carbon atoms are rearranged into the precise lattice structure of diamond — flawless, permanent, undeniably real.</p>
+            </div>
+          </div>
+          <div class="sci-step">
+            <div class="sci-num">05</div>
+            <div>
+              <p class="sci-label">Cutting &amp; Setting</p>
+              <p class="sci-desc">Master craftspeople cut and set each stone according to your chosen design, applying the same techniques used in the world's finest ateliers.</p>
+            </div>
+          </div>
+          <div class="sci-step">
+            <div class="sci-num">06</div>
+            <div>
+              <p class="sci-label">Certification &amp; Presentation</p>
+              <p class="sci-desc">Your diamond receives its GIA and IGI certificates, then is presented in a bespoke Shinlabz box with its full provenance document.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="science-right reveal">
+        <div style="aspect-ratio: 4/5; background: linear-gradient(145deg, #F0EDE5 0%, #E4DDD0 50%, #D5CBBA 100%); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;">
+          <!-- Decorative petri / lab visual -->
+          <svg viewBox="0 0 300 380" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:80%; opacity:0.7">
+            <circle cx="150" cy="180" r="120" stroke="#C8A87A" stroke-width="0.5"/>
+            <circle cx="150" cy="180" r="90" stroke="#C8A87A" stroke-width="0.5" opacity="0.6"/>
+            <circle cx="150" cy="180" r="60" stroke="#C8A87A" stroke-width="0.5" opacity="0.4"/>
+            <circle cx="150" cy="180" r="30" stroke="#C8A87A" stroke-width="0.5" opacity="0.3"/>
+            <!-- Cross hairs -->
+            <line x1="30" y1="180" x2="270" y2="180" stroke="#C8A87A" stroke-width="0.4" opacity="0.3"/>
+            <line x1="150" y1="60" x2="150" y2="300" stroke="#C8A87A" stroke-width="0.4" opacity="0.3"/>
+            <!-- Nodes at specific positions -->
+            <circle cx="150" cy="90" r="4" fill="#C8A87A" opacity="0.6"/>
+            <circle cx="218" cy="135" r="3" fill="#C8A87A" opacity="0.5"/>
+            <circle cx="218" cy="225" r="3" fill="#C8A87A" opacity="0.5"/>
+            <circle cx="150" cy="270" r="4" fill="#C8A87A" opacity="0.6"/>
+            <circle cx="82" cy="225" r="3" fill="#C8A87A" opacity="0.5"/>
+            <circle cx="82" cy="135" r="3" fill="#C8A87A" opacity="0.5"/>
+            <!-- Central gem shape -->
+            <polygon points="150,130 185,155 185,205 150,230 115,205 115,155" fill="none" stroke="#D4B896" stroke-width="0.8"/>
+            <polygon points="150,145 175,163 175,197 150,215 125,197 125,163" fill="rgba(212,184,150,0.1)" stroke="#D4B896" stroke-width="0.5"/>
+            <circle cx="150" cy="180" r="5" fill="#D4B896" opacity="0.8"/>
+            <!-- Lattice connections -->
+            <line x1="150" y1="90" x2="218" y2="135" stroke="#C8A87A" stroke-width="0.3" opacity="0.4"/>
+            <line x1="218" y1="135" x2="218" y2="225" stroke="#C8A87A" stroke-width="0.3" opacity="0.4"/>
+            <line x1="218" y1="225" x2="150" y2="270" stroke="#C8A87A" stroke-width="0.3" opacity="0.4"/>
+            <line x1="150" y1="270" x2="82" y2="225" stroke="#C8A87A" stroke-width="0.3" opacity="0.4"/>
+            <line x1="82" y1="225" x2="82" y2="135" stroke="#C8A87A" stroke-width="0.3" opacity="0.4"/>
+            <line x1="82" y1="135" x2="150" y2="90" stroke="#C8A87A" stroke-width="0.3" opacity="0.4"/>
+          </svg>
+          <div style="position:absolute; bottom:2rem; left:2rem; right:2rem;">
+            <p style="font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); font-weight:400;">700°C · Vacuum Formation · FUSION Process</p>
+          </div>
+        </div>
+        <div class="cert-block">
+          <p class="cert-title">Certification &amp; Quality Guarantee</p>
+          <p style="font-size:0.86rem; color:var(--muted); line-height:1.7; font-weight:300; margin-bottom:1.25rem;">
+            Every Shinlabz diamond is physically, chemically, and optically identical to a naturally mined diamond — and independently verified to prove it.
+          </p>
+          <div class="cert-badges">
+            <span class="cert-badge">GIA Certified</span>
+            <span class="cert-badge">IGI Certified</span>
+            <span class="cert-badge">99.99% Purity</span>
+            <span class="cert-badge">Full Provenance</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET MATRIX -->
+<section class="matrix-section">
+  <div class="container">
+    <div class="matrix-header reveal">
+      <p class="section-label">Positioning</p>
+      <h2 class="section-title" style="color:var(--ivory)">
+        A white space<br>
+        <em>we invented.</em>
+      </h2>
+      <div style="width:40px; height:0.5px; background:var(--champagne); margin:2rem auto;"></div>
+      <p style="font-size:0.9rem; color:rgba(247,244,238,0.45); max-width:480px; margin:0 auto; line-height:1.8; font-weight:300;">
+        No other category occupies the intersection of deep emotional meaning, radical personalisation, luxury-grade quality, and cutting-edge biological science.
+      </p>
+    </div>
+
+    <div class="matrix-wrapper reveal">
+      <div class="matrix-canvas">
+        <div class="axis-line-h"></div>
+        <div class="axis-line-v"></div>
+        <span class="axis-label ax-top">High Personalisation</span>
+        <span class="axis-label ax-bottom">Low Personalisation</span>
+        <span class="axis-label ax-left">Low Meaning</span>
+        <span class="axis-label ax-right">High Meaning</span>
+
+        <!-- Shinlabz - top right: high personalization, high meaning -->
+        <div class="matrix-dot dot-shinlabz" style="left:82%; top:12%;">
+          <div class="dot-circle"></div>
+          <div class="dot-label">Shinlabz</div>
+        </div>
+        <!-- Traditional mined - bottom right: low personalization, high meaning (cultural) -->
+        <div class="matrix-dot dot-small" style="left:68%; top:72%;">
+          <div class="dot-circle"></div>
+          <div class="dot-label" style="font-size:0.6rem;">Mined Diamonds</div>
+        </div>
+        <!-- Standard lab-grown - bottom center-left -->
+        <div class="matrix-dot dot-small" style="left:35%; top:78%;">
+          <div class="dot-circle"></div>
+          <div class="dot-label" style="font-size:0.6rem;">Lab-Grown</div>
+        </div>
+        <!-- Memorial diamonds - top center -->
+        <div class="matrix-dot dot-small" style="left:62%; top:25%;">
+          <div class="dot-circle"></div>
+          <div class="dot-label" style="font-size:0.6rem;">Memorial Diamonds</div>
+        </div>
+        <!-- Bespoke jewelry - mid right -->
+        <div class="matrix-dot dot-small" style="left:55%; top:48%;">
+          <div class="dot-circle"></div>
+          <div class="dot-label" style="font-size:0.6rem;">Bespoke Jewellery</div>
+        </div>
+        <!-- Personalized keepsakes - mid left top -->
+        <div class="matrix-dot dot-small" style="left:48%; top:32%;">
+          <div class="dot-circle"></div>
+          <div class="dot-label" style="font-size:0.6rem;">Personalised Keepsakes</div>
+        </div>
+        <!-- Biotech luxury - right center -->
+        <div class="matrix-dot dot-small" style="left:72%; top:42%;">
+          <div class="dot-circle"></div>
+          <div class="dot-label" style="font-size:0.6rem;">Biotech Luxury</div>
+        </div>
+      </div>
+      <p style="font-size:0.68rem; color:rgba(247,244,238,0.3); text-align:center; margin-top:1.5rem; letter-spacing:0.1em;">
+        Personalisation (vertical) · Emotional Significance (horizontal)
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="journey-section" id="journey">
+  <div class="container">
+    <p class="section-label reveal">The Signature Journey</p>
+    <h2 class="section-title reveal">
+      Seven steps from<br>
+      <em>story to stone.</em>
+    </h2>
+    <div class="thin-rule reveal"></div>
+    <div class="journey-grid reveal">
+      <div class="j-step">
+        <div class="j-step-num">I</div>
+        <p class="j-step-title">Private Consultation</p>
+        <p class="j-step-body">We begin by listening — to the story, the intention, and the person behind the diamond.</p>
+      </div>
+      <div class="j-step">
+        <div class="j-step-num">II</div>
+        <p class="j-step-title">Story Discovery</p>
+        <p class="j-step-body">Our advisors document the narrative that will guide every subsequent creative decision.</p>
+      </div>
+      <div class="j-step">
+        <div class="j-step-num">III</div>
+        <p class="j-step-title">Sample Intake</p>
+        <p class="j-step-body">Biological material is received with full discretion and registered in our secure chain of custody.</p>
+      </div>
+      <div class="j-step">
+        <div class="j-step-num">IV</div>
+        <p class="j-step-title">Scientific Refinement</p>
+        <p class="j-step-body">Carbon is isolated and purified to 99.99%, removing all non-essential elements in preparation for formation.</p>
+      </div>
+      <div class="j-step">
+        <div class="j-step-num">V</div>
+        <p class="j-step-title">Diamond Formation</p>
+        <p class="j-step-body">The FUSION chamber transforms purified carbon into a true diamond crystal — conducted in your presence, if you wish.</p>
+      </div>
+      <div class="j-step">
+        <div class="j-step-num">VI</div>
+        <p class="j-step-title">Design &amp; Customisation</p>
+        <p class="j-step-body">Cut, setting, metal, and inscription are selected or designed collaboratively with our craftspeople.</p>
+      </div>
+      <div class="j-step">
+        <div class="j-step-num">VII</div>
+        <p class="j-step-title">Final Presentation</p>
+        <p class="j-step-body">Your diamond arrives with GIA/IGI certification, a provenance document, and a presentation box of museum quality.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section>
+  <div class="container">
+    <p class="section-label reveal">Why Shinlabz</p>
+    <h2 class="section-title reveal">
+      Trust is built<br>
+      <em>before the stone.</em>
+    </h2>
+    <div class="trust-grid reveal">
+      <div class="trust-item">
+        <div class="trust-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--champagne)" stroke-width="0.8">
+            <polygon points="10,2 13,7.5 19,8.5 14.5,13 15.5,19 10,16 4.5,19 5.5,13 1,8.5 7,7.5"/>
+          </svg>
+        </div>
+        <p class="trust-title">GIA &amp; IGI Certified</p>
+        <p class="trust-body">Every stone carries dual certification from the world's most respected gemological institutes.</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--champagne)" stroke-width="0.8">
+            <circle cx="10" cy="10" r="8"/>
+            <path d="M7 10l2 2 4-4"/>
+          </svg>
+        </div>
+        <p class="trust-title">Premium Craftsmanship</p>
+        <p class="trust-body">Finished by artisans trained in fine jewellery tradition, applying techniques reserved for the world's premier ateliers.</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--champagne)" stroke-width="0.8">
+            <rect x="3" y="6" width="14" height="11" rx="1"/>
+            <path d="M7 6V5a3 3 0 016 0v1"/>
+          </svg>
+        </div>
+        <p class="trust-title">Full Privacy &amp; Discretion</p>
+        <p class="trust-body">All samples are handled under strict protocols. Your biological material and personal narrative are protected absolutely.</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--champagne)" stroke-width="0.8">
+            <path d="M10 2l1.5 4.5H16l-3.5 2.5 1.5 4.5L10 11l-4 2.5 1.5-4.5L4 6.5h4.5z"/>
+          </svg>
+        </div>
+        <p class="trust-title">White-Glove Consultation</p>
+        <p class="trust-body">Personal advisors guide you from first conversation to final presentation — at our Singapore atelier or privately.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <p class="section-label reveal">Voices</p>
+    <h2 class="section-title reveal">
+      What remains,<br>
+      <em>when words are not enough.</em>
+    </h2>
+    <div class="test-grid reveal">
+      <div class="test-item">
+        <p class="test-quote">"We combined our DNA into a single diamond for our anniversary. When I look at it, I see us — not just as individuals, but as something we built together. There is nothing else like it."</p>
+        <p class="test-author">— Sarah L.</p>
+      </div>
+      <div class="test-item">
+        <p class="test-quote">"The entire family participated in the creation process. Standing in that laboratory, watching the diamond form — it became a ritual we will talk about for decades. The stone is extraordinary."</p>
+        <p class="test-author">— Irene T.</p>
+      </div>
+      <div class="test-item">
+        <p class="test-quote">"I wanted something to mark my fiftieth year that would mean something in fifty more. Shinlabz gave me exactly that — a diamond made of me, that my daughter will one day wear."</p>
+        <p class="test-author">— Jonathan M.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING CTA -->
+<section class="cta-section" id="consult">
+  <div class="cta-bg"></div>
+  <div class="container">
+    <p class="section-label" style="text-align:center; margin-bottom:1rem;">Begin</p>
+    <h2 class="cta-title">
+      Preserve what makes<br>
+      <em>you, you.</em>
+    </h2>
+    <p class="cta-sub">
+      A private consultation is where every Shinlabz diamond begins. No commitment required — simply a conversation about what deserves to last.
+    </p>
+    <div class="cta-actions">
+      <a href="https://www.shinlabz.com/booking-calendar/consultation-service" class="btn-primary">Book a Confidential Consultation</a>
+      <a href="https://www.shinlabz.com/booking-calendar/immortalize-diamond" class="btn-ghost">Create Your Diamond</a>
+    </div>
+    <p style="margin-top:3rem; font-size:0.72rem; color:var(--stone); letter-spacing:0.1em;">
+      2 Tukang Innovation Grove, 07-03, Singapore 618305 · +65 9787 5262
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Shin<span>labz</span> · Shineternity</div>
+  <ul class="footer-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Creations</a></li>
+    <li><a href="#">Science</a></li>
+    <li><a href="#">Journal</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Shinlabz. All rights reserved.</p>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
